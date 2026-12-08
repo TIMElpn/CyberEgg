@@ -1,0 +1,40 @@
+---
+import Page from "../layouts/Page.astro";
+import BenefitCard from "../components/BenefitCard.astro";
+import FavoriteControls from "../components/FavoriteControls.astro";
+import { benefits } from "../lib/benefits";
+---
+
+<Page title="我的收藏" description="查看在本浏览器保存的 CyberEgg 福利及领取进度。" indexable={false}>
+  <main class="shell directory" id="main-content" tabindex="-1">
+    <header class="hero">
+      <h1>我的收藏</h1>
+      <p class="lead">在此浏览器查看收藏和领取进度。</p>
+    </header>
+    <div class="card-grid saved-list">
+      {benefits.map((item) => (
+        <section class="saved-item" data-saved-id={item.id} hidden>
+          <BenefitCard item={item} />
+          <FavoriteControls id={item.id} savedOnly />
+        </section>
+      ))}
+    </div>
+    <div data-missing-favorites></div>
+    <template id="missing-favorite">
+      <div class="panel unavailable-favorite">
+        <p>
+          福利暂未收录 <small data-missing-id></small>
+        </p>
+        <button type="button" class="soft-button" data-toggle>
+          取消收藏
+        </button>
+      </div>
+    </template>
+    <p class="empty favorites-empty" data-empty-favorites>
+      还没有收藏福利。<a href="/">浏览福利大全</a>
+    </p>
+  </main>
+</Page>
+<script>
+  import "../scripts/favorites";
+</script>

@@ -1,0 +1,14 @@
+---
+import { Boxes } from "@lucide/astro";
+import platformLogos from "../../data/platform-logos.json";
+const { id, name } = Astro.props as { id: string; name: string };
+const logo = Object.hasOwn(platformLogos, id) ? platformLogos[id as keyof typeof platformLogos] : undefined;
+---
+
+<span class="platform-logo">
+  {logo ? (
+    <img src={`/logos/${logo}`} alt={name} width="64" height="64" decoding="async" />
+  ) : (
+    <Boxes aria-label={name} />
+  )}
+</span>

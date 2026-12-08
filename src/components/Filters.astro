@@ -1,0 +1,85 @@
+---
+import { SlidersHorizontal, ChevronDown, ShieldCheck, Activity, CalendarDays, Layers } from "@lucide/astro";
+import { states, type Benefit } from "../lib/benefits";
+import { gates, updateOptions } from "../lib/directory";
+const { items } = Astro.props as { items: Benefit[] };
+const groups = [
+  {
+    key: "type",
+    title: "福利类型",
+    Icon: Layers,
+    options: [...new Set(items.map((item) => item.benefit_type).filter(Boolean))].map((type) => [type, type]),
+  },
+  { key: "gate", title: "领取门槛", Icon: ShieldCheck, options: Object.entries(gates) },
+  {
+    key: "status",
+    title: "活动状态",
+    Icon: Activity,
+    options: Object.keys(states).map((s) => [
+      s,
+      states[s] + "（" + items.filter((b) => b.status === s).length + "）",
+    ]),
+  },
+  {
+    key: "updated",
+    title: "更新时间",
+    Icon: CalendarDays,
+    options: [
+      ["", "全部"],
+      ...["today", "3", "7", "30"].map((key) => [key, updateOptions[key as keyof typeof updateOptions]]),
+    ],
+  },
+];
+---
+
+<aside class="panel filters">
+  <details>
+    <summary>
+      <SlidersHorizontal size={18} />
+      筛选条件
+      <ChevronDown size={16} class="chevron" />
+    </summary>
+    <div class="filter-body">
+      <p class="filter-hint">同组满足任一项，跨组同时满足。</p>
+      {groups
+        .filter((group) => group.options.length)
+        .map(({ key, title, Icon, options }) => (
+          <fieldset>
+            <legend>
+              <Icon size={15} />
+              {title}
+            </legend>
+            {options.map(([value, name]) => (
+              <label>
+                <input
+                  type={key === "updated" ? "radio" : "checkbox"}
+                  name={key}
+                  value={value}
+                  checked={key === "updated" && value === ""}
+                />
+                {name}
+              </label>
+            ))}
+          </fieldset>
+        ))}
+      <button type="button" class="soft-button filter-reset" data-reset>
+        重置全部条件
+      </button>
+    </div>
+  </details>
+</aside>
+<script>
+  const box = document.querySelector<HTMLDetailsElement>(".filters details");
+  const desktop = window.matchMedia("(min-width: 901px)");
+  function sync() {
+    if (box) {
+      box.removeAttribute("data-animate-panel");
+      box.open = desktop.matches;
+    }
+  }
+  sync();
+  box?.querySelector("summary")?.addEventListener("click", () => {
+    box.setAttribute("data-animate-panel", "");
+  });
+  desktop.addEventListener("change", sync);
+</script>

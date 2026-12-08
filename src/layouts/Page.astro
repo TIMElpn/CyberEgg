@@ -1,0 +1,74 @@
+---
+import { ArrowUpRight, Bookmark } from "@lucide/astro";
+import { preview } from "../lib/benefits";
+import "../styles/site.css";
+const {
+  title,
+  description = "查找国内 AI 平台的免费额度、编程权益与限时活动，核对领取条件和官方来源。",
+  indexable = true,
+  includeCanonical = true,
+} = Astro.props;
+const fullTitle = `${title} · CyberEgg`;
+const canonical = Astro.site && !preview && includeCanonical
+  ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const shareImage = Astro.site && !preview ? new URL("/share.png", Astro.site).href : undefined;
+const onFavorites = Astro.url.pathname.startsWith("/favorites");
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {(!indexable || !canonical) && <meta name="robots" content="noindex, follow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CyberEgg" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {shareImage && <meta property="og:image" content={shareImage} />}
+    {shareImage && <meta property="og:image:alt" content="CyberEgg AI 免费福利大全" />}
+    <link rel="icon" href="/cyberegg.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <header class="shell topbar">
+      <a class="brand" href="/" aria-label="CyberEgg 首页">
+        <img src="/cyberegg.svg" width="32" height="32" alt="" />
+        CyberEgg
+      </a>
+      <nav aria-label="主导航">
+        <a class:list={["current", { inactive: onFavorites }]} href="/">
+          福利大全
+        </a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-platform" href="/#platforms">
+          重点平台 <ArrowUpRight size={15} />
+        </a>
+        <a
+          class="nav-platform nav-favorites"
+          href="/favorites/"
+          aria-current={onFavorites ? "page" : undefined}
+        >
+          <Bookmark size={15} /> 我的收藏
+        </a>
+      </div>
+    </header>
+    {preview && <p class="demo-notice">开发演示 · 当前为布局测试样本</p>}
+    <slot />
+    <footer class="shell site-footer">
+      <span>CyberEgg</span>
+      <nav aria-label="联系 CyberEgg">
+        <a href="/contact/#feedback">信息纠错</a>
+        <a href="/contact/#partnership">商务合作</a>
+      </nav>
+    </footer>
+    <p class="favorite-notice" role="status" data-favorite-notice></p>
+  </body>
+</html>

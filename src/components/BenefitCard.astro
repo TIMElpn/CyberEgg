@@ -1,0 +1,44 @@
+---
+import { ChevronRight } from "@lucide/astro";
+import { day, detailPath, quotaText, shortValidity, type Benefit } from "../lib/benefits";
+import PlatformLogo from "./PlatformLogo.astro";
+import Status from "./Status.astro";
+const { item, hidden = false } = Astro.props as { item: Benefit; hidden?: boolean };
+const deadline = item.claim_deadline && (item.status === "active" || item.status === "expiring")
+  ? day(item.claim_deadline) : undefined;
+const validity = shortValidity(item.usage_validity);
+const compact = (text: string) => text.normalize("NFKC").toLowerCase().replace(/[\s,]/g, "");
+const quotas = (item.quotas ?? []).filter((quota) =>
+  !compact(item.title).includes(compact(quotaText(quota).replace(/^通常 /, ""))));
+const amounts = quotas.slice(0, 2).map(quotaText).join("、");
+const amountSummary = quotas.length > 2 ? `${amounts} 等 ${quotas.length} 项` : amounts;
+---
+
+<article class="benefit-card panel" data-benefit-id={item.id} hidden={hidden}>
+  <div class="card-intro">
+    <PlatformLogo id={item.platform_id} name={item.platform_name} />
+    <div>
+      <h3>
+        <a href={detailPath(item)}>{item.title}</a>
+      </h3>
+      {amountSummary && <p>{amountSummary}</p>}
+    </div>
+  </div>
+  <div class="tags">
+    <Status value={item.status} />
+    <span class="tag">{item.benefit_type}</span>
+  </div>
+  <p class="card-condition">
+    {item.claim_conditions ? item.claim_conditions.join("；") || "无领取门槛" : "领取条件未公布"}
+  </p>
+  <div class="card-bottom">
+    <div class="card-timing">
+      {deadline && <span class="card-deadline">领取截止 <time datetime={item.claim_deadline!}>{deadline}</time></span>}
+      {(item.usage_validity || !deadline) && <span>使用期限 {validity}</span>}
+    </div>
+    <a class="detail-link" href={detailPath(item)}>
+      查看详情
+      <ChevronRight size={13} />
+    </a>
+  </div>
+</article>

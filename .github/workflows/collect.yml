@@ -1,0 +1,86 @@
+name: 更新 CyberEgg 福利
+
+on:
+  schedule:
+    # UTC 00:15/04:15/08:15/12:15，即北京时间 08:15/12:15/16:15/20:15。
+    - cron: "15 0,4,8,12 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 采集模式
+        type: choice
+        options: [incremental, full]
+        default: incremental
+      platform:
+        description: 平台 ID，可留空
+        type: string
+        required: false
+
+concurrency:
+  group: cyberegg-collection
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: ${{ vars.CYBEREGG_AUTO_WRITE == 'true' && github.ref_name == github.event.repository.default_branch }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/cache@v5
+        with:
+          path: .collection-cache
+          key: cyberegg-collection-v1-${{ github.run_id }}
+          restore-keys: cyberegg-collection-v1-
+      - name: Install dependencies and test
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pytest -q
+          npm ci
+          npm test
+      - name: Collect official data
+        id: collect
+        env:
+          MODE: ${{ inputs.mode || 'incremental' }}
+          PLATFORM: ${{ inputs.platform || '' }}
+        run: |
+          args=(--mode "$MODE")
+          if [[ -n "$PLATFORM" ]]; then args+=(--platform "$PLATFORM"); fi
+          status=0
+          python collect.py "${args[@]}" || status=$?
+          if [[ "$status" -gt 1 ]]; then exit "$status"; fi
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          python -c "import json; print('publish=' + str(json.load(open('reports/collection.json', encoding='utf-8'))['publish_changed']).lower())" >> "$GITHUB_OUTPUT"
+      - name: Verify static build
+        run: npm run build
+      - name: Upload local report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: cyberegg-report
+          path: reports/
+          if-no-files-found: ignore
+      - name: Commit changed data to the default branch
+        if: ${{ vars.CYBEREGG_AUTO_WRITE == 'true' && github.ref_name == github.event.repository.default_branch && steps.collect.outputs.publish == 'true' }}
+        run: |
+          git add -- data/benefits.json data/candidates.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "更新 CyberEgg 官方福利数据"
+          git push origin "HEAD:$GITHUB_REF"
+      - name: Flag partially failed collection
+        if: ${{ steps.collect.outputs.status == '1' }}
+        run: echo "::warning::Some sources or rules require review. See the collection report."

@@ -1,0 +1,825 @@
+[
+  {
+    "title": "阿里云百炼新人模型免费额度",
+    "category": "大模型与 API",
+    "benefit_type": "免费推理额度",
+    "quotas": [
+      {
+        "amount": 100.0,
+        "unit": "万 Token",
+        "terms": "每个参与模型通常可获此额度，模型间独立计算，实际以控制台为准。"
+      }
+    ],
+    "services": [
+      "华北2（北京）地域参与活动的模型实时推理服务"
+    ],
+    "claim_conditions": [
+      "首次开通百炼且已完成实名认证；同一实名主体仅享一次。"
+    ],
+    "claim_steps": [
+      "使用阿里云主账号或具备百炼完整权限的 RAM 账号登录百炼控制台。",
+      "开通后在北京地域查看各模型的免费额度和到期时间。",
+      "如需避免超额计费，在调用前为支持的模型开启并确认“免费额度用完即停”。"
+    ],
+    "source_url": "https://help.aliyun.com/zh/model-studio/new-free-quota/",
+    "claim_url": "https://bailian.console.aliyun.com/",
+    "published_at": null,
+    "usage_validity": "新开通用户通常为 90 天，从开通服务、模型发布或申请通过中较晚的时间起算。",
+    "claim_deadline": null,
+    "status": "active",
+    "id": "aliyun-bailian-new-free-quota",
+    "platform_id": "aliyun-bailian",
+    "platform_name": "阿里云百炼",
+    "first_seen_at": "2026-12-07T16:52:46+08:00",
+    "updated_at": "2026-12-07T16:52:46+08:00",
+    "last_verified_at": "2026-12-08T12:24:40+08:00"
+  },
+  {
+    "title": "TokenHub 模型免费体验包",
+    "category": "大模型与 API",
+    "benefit_type": "免费推理额度",
+    "quotas": [
+      {
+        "amount": null,
+        "unit": "Token",
+        "terms": "按模型和账号发放，具体以控制台为准。"
+      }
+    ],
+    "services": [
+      "TokenHub 支持免费体验的默认在线推理服务"
+    ],
+    "claim_conditions": [
+      "腾讯云账号须在开通管理中显示对应模型可领取。"
+    ],
+    "claim_steps": [
+      "登录 TokenHub 控制台，在开通管理中领取符合条件的模型体验包。",
+      "核对模型额度、到期时间与按量付费开关。"
+    ],
+    "claim_url": "https://console.cloud.tencent.com/tokenhub/inference",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": null,
+    "source_url": "https://cloud.tencent.com/document/product/1823/137795",
+    "status": "active",
+    "id": "tencent-tokenhub-model-trials",
+    "platform_id": "tencent-tokenhub",
+    "platform_name": "腾讯云 TokenHub",
+    "first_seen_at": "2026-12-08T00:25:09+08:00",
+    "updated_at": "2026-12-08T00:25:09+08:00",
+    "last_verified_at": "2026-12-08T12:24:51+08:00"
+  },
+  {
+    "title": "火山方舟新人免费推理额度",
+    "category": "大模型与 API",
+    "benefit_type": "免费推理额度",
+    "quotas": [
+      {
+        "amount": null,
+        "unit": "Token",
+        "terms": "各模型额度以开通管理页面为准。"
+      }
+    ],
+    "services": [
+      "参与活动的方舟模型在线推理，额度按模型独立计算，主子账号共享"
+    ],
+    "claim_conditions": [
+      "新用户需注册火山引擎账号。"
+    ],
+    "claim_steps": [
+      "注册后打开方舟控制台，在开通管理中核对各模型免费额度。",
+      "额度仅抵扣符合规则的在线推理，可参考官方安心体验模式。"
+    ],
+    "claim_url": "https://console.volcengine.com/ark/",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": null,
+    "source_url": "https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh",
+    "status": "active",
+    "id": "volc-ark-new-user-inference",
+    "platform_id": "volc-ark",
+    "platform_name": "火山方舟",
+    "first_seen_at": "2026-12-08T00:25:20+08:00",
+    "updated_at": "2026-12-08T00:25:20+08:00",
+    "last_verified_at": "2026-12-08T12:25:02+08:00"
+  },
+  {
+    "title": "智谱 Flash 免费文本模型",
+    "category": "大模型与 API",
+    "benefit_type": "免费模型服务",
+    "quotas": [],
+    "services": [
+      "GLM-4.7-Flash",
+      "GLM-4.5-Flash",
+      "GLM-4-Flash-250414"
+    ],
+    "claim_conditions": [
+      "通过智谱开放平台账户访问，调用需平台 API Key。"
+    ],
+    "claim_steps": [
+      "打开智谱控制台，按官方快速开始设置调用凭据。",
+      "选用规则页标为免费的模型，查看当前调用限制。"
+    ],
+    "claim_url": "https://bigmodel.cn/console/overview",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": null,
+    "source_url": "https://docs.bigmodel.cn/cn/guide/start/model-overview",
+    "status": "active",
+    "id": "zhipu-flash-text",
+    "platform_id": "zhipu",
+    "platform_name": "智谱开放平台",
+    "first_seen_at": "2026-12-08T00:25:30+08:00",
+    "updated_at": "2026-12-08T00:25:30+08:00",
+    "last_verified_at": "2026-12-08T12:25:12+08:00"
+  },
+  {
+    "title": "智谱 Flash 免费视觉推理",
+    "category": "大模型与 API",
+    "benefit_type": "免费模型服务",
+    "quotas": [],
+    "services": [
+      "GLM-4.6V-Flash",
+      "GLM-4.1V-Thinking-Flash"
+    ],
+    "claim_conditions": [
+      "通过智谱开放平台账户访问，调用需平台 API Key。"
+    ],
+    "claim_steps": [
+      "打开智谱控制台，按官方快速开始设置调用凭据。",
+      "选用规则页标为免费的模型，查看当前调用限制。"
+    ],
+    "claim_url": "https://bigmodel.cn/console/overview",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": null,
+    "source_url": "https://docs.bigmodel.cn/cn/guide/start/model-overview",
+    "status": "active",
+    "id": "zhipu-flash-vision",
+    "platform_id": "zhipu",
+    "platform_name": "智谱开放平台",
+    "first_seen_at": "2026-12-08T00:25:30+08:00",
+    "updated_at": "2026-12-08T00:25:30+08:00",
+    "last_verified_at": "2026-12-08T12:25:12+08:00"
+  },
+  {
+    "title": "智谱 CogView 免费生图",
+    "category": "AI 创作",
+    "benefit_type": "免费模型服务",
+    "quotas": [],
+    "services": [
+      "CogView-3-Flash"
+    ],
+    "claim_conditions": [
+      "通过智谱开放平台账户访问，调用需平台 API Key。"
+    ],
+    "claim_steps": [
+      "打开智谱控制台，按官方快速开始设置调用凭据。",
+      "选用规则页标为免费的模型，查看当前调用限制。"
+    ],
+    "claim_url": "https://bigmodel.cn/console/overview",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": null,
+    "source_url": "https://docs.bigmodel.cn/cn/guide/start/model-overview",
+    "status": "active",
+    "id": "zhipu-flash-image",
+    "platform_id": "zhipu",
+    "platform_name": "智谱开放平台",
+    "first_seen_at": "2026-12-08T00:25:30+08:00",
+    "updated_at": "2026-12-08T00:25:30+08:00",
+    "last_verified_at": "2026-12-08T12:25:12+08:00"
+  },
+  {
+    "title": "智谱 CogVideoX 免费视频生成",
+    "category": "AI 创作",
+    "benefit_type": "免费模型服务",
+    "quotas": [],
+    "services": [
+      "CogVideoX-Flash"
+    ],
+    "claim_conditions": [
+      "通过智谱开放平台账户访问，调用需平台 API Key。"
+    ],
+    "claim_steps": [
+      "打开智谱控制台，按官方快速开始设置调用凭据。",
+      "选用规则页标为免费的模型，查看当前调用限制。"
+    ],
+    "claim_url": "https://bigmodel.cn/console/overview",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": null,
+    "source_url": "https://docs.bigmodel.cn/cn/guide/start/model-overview",
+    "status": "active",
+    "id": "zhipu-flash-video",
+    "platform_id": "zhipu",
+    "platform_name": "智谱开放平台",
+    "first_seen_at": "2026-12-08T00:25:30+08:00",
+    "updated_at": "2026-12-08T00:25:30+08:00",
+    "last_verified_at": "2026-12-08T12:25:12+08:00"
+  },
+  {
+    "title": "Qoder CN 体验版专业功能试用",
+    "category": "AI 编程",
+    "benefit_type": "免费试用",
+    "quotas": [
+      {
+        "amount": 300.0,
+        "unit": "Credits",
+        "terms": "试用期额度。"
+      }
+    ],
+    "services": [
+      "Qoder CN 专业版试用功能"
+    ],
+    "claim_conditions": [
+      "适用于符合体验版试用资格的个人账号。"
+    ],
+    "claim_steps": [
+      "下载安装 Qoder CN 并登录，在账号订阅页面核对试用资格和额度。"
+    ],
+    "claim_url": "https://qoder.cn/download",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": "2 周",
+    "source_url": "https://docs.qoder.cn/product-overview/account-and-subscription",
+    "status": "active",
+    "id": "qoder-cn-personal-trial",
+    "platform_id": "qoder-cn",
+    "platform_name": "Qoder CN（通义灵码）",
+    "first_seen_at": "2026-12-08T00:25:40+08:00",
+    "updated_at": "2026-12-08T00:25:40+08:00",
+    "last_verified_at": "2026-12-08T13:11:22+08:00"
+  },
+  {
+    "title": "TRAE 国内版免费用户月度登录积分",
+    "category": "AI 编程",
+    "benefit_type": "免费积分",
+    "quotas": [
+      {
+        "amount": 500.0,
+        "unit": "积分",
+        "terms": "每月登录赠送。"
+      }
+    ],
+    "services": [
+      "TRAE 国内版积分支持的功能"
+    ],
+    "claim_conditions": [
+      "适用于 TRAE 国内版免费用户。"
+    ],
+    "claim_steps": [
+      "当月登录 TRAE 国内版并查看积分。"
+    ],
+    "claim_url": "https://www.trae.cn/",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": "当前自然月",
+    "source_url": "https://docs.trae.cn/ide_plans-and-billing",
+    "status": "active",
+    "id": "trae-cn-monthly-login",
+    "platform_id": "trae-cn",
+    "platform_name": "TRAE 国内版",
+    "first_seen_at": "2026-12-08T00:25:51+08:00",
+    "updated_at": "2026-12-08T00:25:51+08:00",
+    "last_verified_at": "2026-12-08T12:25:33+08:00"
+  },
+  {
+    "title": "TRAE 国内版新用户注册积分",
+    "category": "AI 编程",
+    "benefit_type": "免费积分",
+    "quotas": [
+      {
+        "amount": 1500.0,
+        "unit": "积分",
+        "terms": "注册后一次性发放。"
+      }
+    ],
+    "services": [
+      "TRAE 国内版积分支持的功能"
+    ],
+    "claim_conditions": [
+      "适用于 TRAE 国内版新注册用户。"
+    ],
+    "claim_steps": [
+      "注册 TRAE 国内版账号并在客户端查看积分。"
+    ],
+    "claim_url": "https://www.trae.cn/",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": "31 个自然日",
+    "source_url": "https://docs.trae.cn/ide_plans-and-billing",
+    "status": "active",
+    "id": "trae-cn-new-account",
+    "platform_id": "trae-cn",
+    "platform_name": "TRAE 国内版",
+    "first_seen_at": "2026-12-08T00:25:51+08:00",
+    "updated_at": "2026-12-08T00:25:51+08:00",
+    "last_verified_at": "2026-12-08T12:25:33+08:00"
+  },
+  {
+    "title": "TRAE 国内版免费用户签到积分",
+    "category": "AI 编程",
+    "benefit_type": "免费积分",
+    "quotas": [
+      {
+        "amount": 100.0,
+        "unit": "积分",
+        "terms": "每次符合规则的每日签到。"
+      }
+    ],
+    "services": [
+      "TRAE 国内版积分支持的功能"
+    ],
+    "claim_conditions": [
+      "适用于 TRAE 国内版免费用户。"
+    ],
+    "claim_steps": [
+      "在 TRAE 国内版完成每日签到并查看积分。"
+    ],
+    "claim_url": "https://www.trae.cn/",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": "31 个自然日",
+    "source_url": "https://docs.trae.cn/ide_plans-and-billing",
+    "status": "active",
+    "id": "trae-cn-daily-checkin",
+    "platform_id": "trae-cn",
+    "platform_name": "TRAE 国内版",
+    "first_seen_at": "2026-12-08T00:25:51+08:00",
+    "updated_at": "2026-12-08T00:25:51+08:00",
+    "last_verified_at": "2026-12-08T12:25:33+08:00"
+  },
+  {
+    "title": "TRAE 国内版邀请新用户积分",
+    "category": "AI 编程",
+    "benefit_type": "免费积分",
+    "quotas": [
+      {
+        "amount": 500.0,
+        "unit": "积分",
+        "terms": "邀请人和受邀者分别获得。"
+      }
+    ],
+    "services": [
+      "TRAE 国内版积分支持的功能"
+    ],
+    "claim_conditions": [
+      "适用于 TRAE 国内版免费用户，需成功邀请新用户。"
+    ],
+    "claim_steps": [
+      "使用客户端的官方邀请入口，成功后查询积分。"
+    ],
+    "claim_url": "https://www.trae.cn/",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": "31 个自然日",
+    "source_url": "https://docs.trae.cn/ide_plans-and-billing",
+    "status": "active",
+    "id": "trae-cn-referral",
+    "platform_id": "trae-cn",
+    "platform_name": "TRAE 国内版",
+    "first_seen_at": "2026-12-08T00:25:51+08:00",
+    "updated_at": "2026-12-08T00:25:51+08:00",
+    "last_verified_at": "2026-12-08T12:25:33+08:00"
+  },
+  {
+    "title": "Qoder CN 新注册用户 MiniMax M4 限免",
+    "category": "AI 编程",
+    "benefit_type": "免费模型服务",
+    "quotas": [],
+    "services": [
+      "Qoder CN 中的 MiniMax M4"
+    ],
+    "claim_conditions": [
+      "覆盖 Qoder CN 新注册用户，在每日限免额度内使用，Credits 为零也可调用。"
+    ],
+    "claim_steps": [
+      "注册并登录最新版 Qoder CN，选择 MiniMax M4，免费额度自动生效。",
+      "官方未公布额度数值。每日北京时间 00:00 重置，同账号多端共享。",
+      "额度用完后继续调用会扣减已有 Credits；调用其他模型按对应规则计费。"
+    ],
+    "claim_url": "https://qoder.cn/download",
+    "published_at": null,
+    "claim_deadline": "2026-12-12",
+    "usage_validity": "活动期间当日可用，余量不结转。",
+    "source_url": "https://docs.qoder.cn/events/minimax-m4-discount.md",
+    "status": "expiring",
+    "id": "qoder-cn-minimax-m4-discount",
+    "platform_id": "qoder-cn",
+    "platform_name": "Qoder CN（通义灵码）",
+    "first_seen_at": "2026-12-08T00:30:27+08:00",
+    "updated_at": "2026-12-08T12:27:29+08:00",
+    "last_verified_at": "2026-12-08T13:11:33+08:00"
+  },
+  {
+    "title": "Qoder CN 试用期每日领取通用 Credits",
+    "category": "AI 编程",
+    "benefit_type": "免费积分",
+    "quotas": [
+      {
+        "amount": 100.0,
+        "unit": "Credits",
+        "terms": "每轮额度，错过不补领。"
+      }
+    ],
+    "services": [
+      "Qoder CN 同账号支持通用 Credits 的产品"
+    ],
+    "claim_conditions": [
+      "适用于符合免费试用资格且仍在试用期的账号。普通体验版用户无法领取。"
+    ],
+    "claim_steps": [
+      "在桌面端、移动端或 IDE 用量面板点击礼物图标，主动领取当前窗口奖励。",
+      "每轮北京时间 10:00 开放，每个账号每轮限领一次，次日 10:00 前领取。"
+    ],
+    "claim_url": "https://qoder.cn/download",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": "每次领取之日起 30 天。",
+    "source_url": "https://docs.qoder.cn/events/100credits.md",
+    "status": "active",
+    "id": "qoder-cn-100credits",
+    "platform_id": "qoder-cn",
+    "platform_name": "Qoder CN（通义灵码）",
+    "first_seen_at": "2026-12-08T00:30:27+08:00",
+    "updated_at": "2026-12-08T12:21:53+08:00",
+    "last_verified_at": "2026-12-08T13:11:33+08:00"
+  },
+  {
+    "title": "华为云码道体验版每日积分",
+    "category": "AI 编程",
+    "benefit_type": "免费积分",
+    "quotas": [
+      {
+        "amount": 50,
+        "unit": "积分",
+        "terms": "体验版每日赠送；套餐页面可查询当期权益。"
+      }
+    ],
+    "services": [
+      "华为云码道体验版主流模型与限次体验的旗舰模型"
+    ],
+    "claim_conditions": [
+      "适用于已开通华为云码道体验版的用户。"
+    ],
+    "claim_steps": [
+      "从华为云码道官网进入免费体验入口，登录后确认体验版。",
+      "在套餐页面核对每日赠送积分及旗舰模型体验限制。"
+    ],
+    "claim_url": "https://codearts.huaweicloud.com/index.html",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": null,
+    "source_url": "https://codearts.huaweicloud.com/pricing.html",
+    "status": "active",
+    "id": "huaweicloud-codearts-starter-daily",
+    "platform_id": "huaweicloud-codearts",
+    "platform_name": "华为云码道",
+    "first_seen_at": "2026-12-08T01:02:58+08:00",
+    "updated_at": "2026-12-08T01:02:58+08:00",
+    "last_verified_at": "2026-12-08T12:26:47+08:00"
+  },
+  {
+    "title": "Qoder CN 免费邀请任务积分",
+    "category": "AI 编程",
+    "benefit_type": "免费积分",
+    "quotas": [
+      {
+        "amount": 50,
+        "unit": "Credits",
+        "terms": "好友在期限内发起至少一次任务或对话。"
+      },
+      {
+        "amount": 100,
+        "unit": "Credits",
+        "terms": "好友在期限内累计三天各发起至少一次任务或对话。"
+      }
+    ],
+    "services": [
+      "Qoder CN 通用 Credits"
+    ],
+    "claim_conditions": [
+      "邀请人需注册 Qoder CN。好友必须经专属链接首次注册并完成使用任务；此条仅收录无需首购的两档。"
+    ],
+    "claim_steps": [
+      "从客户端活动页分享官方邀请链接。",
+      "好友注册后 7 天内完成对应任务，奖励按公告自动到账。"
+    ],
+    "claim_url": "https://qoder.cn/download",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": "到账后 30 天内有效。",
+    "source_url": "https://docs.qoder.cn/events/invite-friends.md",
+    "status": "active",
+    "id": "qoder-cn-invite-friends",
+    "platform_id": "qoder-cn",
+    "platform_name": "Qoder CN（通义灵码）",
+    "first_seen_at": "2026-12-08T01:03:39+08:00",
+    "updated_at": "2026-12-08T01:03:39+08:00",
+    "last_verified_at": "2026-12-08T13:11:33+08:00"
+  },
+  {
+    "title": "Qoder CN × Flova 创作积分礼包",
+    "category": "AI 创作",
+    "benefit_type": "免费积分",
+    "quotas": [
+      {
+        "amount": 150,
+        "unit": "积分",
+        "terms": "Wan 3.0 定向积分。"
+      },
+      {
+        "amount": 50,
+        "unit": "积分",
+        "terms": "Flova 通用积分。"
+      }
+    ],
+    "services": [
+      "Flova 中的 Wan 3.0 和适用的通用模型"
+    ],
+    "claim_conditions": [
+      "适用于 Qoder CN 用户。每个符合条件的 Flova 账号限领一次，领完即止。"
+    ],
+    "claim_steps": [
+      "在 Qoder CN 安装 Flova AI 插件并完成授权。",
+      "通过插件发起会话，确认积分到账。领取礼包无需投稿参赛。"
+    ],
+    "claim_url": "https://qoder.cn/download",
+    "published_at": null,
+    "claim_deadline": "2026-12-22",
+    "usage_validity": "北京时间 2026-12-22 23:59 前有效。",
+    "source_url": "https://docs.qoder.cn/events/flova-video-challenge.md",
+    "status": "active",
+    "id": "qoder-cn-flova-video-challenge",
+    "platform_id": "qoder-cn",
+    "platform_name": "Qoder CN（通义灵码）",
+    "first_seen_at": "2026-12-08T01:03:39+08:00",
+    "updated_at": "2026-12-08T01:03:39+08:00",
+    "last_verified_at": "2026-12-08T13:11:33+08:00"
+  },
+  {
+    "title": "WorkBuddy 免费体验版月度积分",
+    "category": "办公 Agent",
+    "benefit_type": "免费积分",
+    "quotas": [
+      {
+        "amount": 500,
+        "unit": "积分",
+        "terms": "每月基础积分。开通付费会员后不再另行发放体验版额度。"
+      }
+    ],
+    "services": [
+      "WorkBuddy 体验版办公 Agent"
+    ],
+    "claim_conditions": [
+      "适用于 WorkBuddy 国内个人体验版。"
+    ],
+    "claim_steps": [
+      "从 WorkBuddy 官网下载安装并登录，确认当前为免费体验版。",
+      "进入套餐与用量页面查看本周期基础积分。"
+    ],
+    "claim_url": "https://www.workbuddy.cn/",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": "以当期套餐和用量页面显示为准。",
+    "source_url": "https://www.workbuddy.cn/docs/workbuddy/Pricing",
+    "status": "active",
+    "id": "workbuddy-free-starter-monthly",
+    "platform_id": "workbuddy",
+    "platform_name": "腾讯 WorkBuddy",
+    "first_seen_at": "2026-12-08T01:03:49+08:00",
+    "updated_at": "2026-12-08T01:03:49+08:00",
+    "last_verified_at": "2026-12-08T12:27:39+08:00"
+  },
+  {
+    "title": "硅基流动 XingChen 语音识别免费期",
+    "category": "大模型与 API",
+    "benefit_type": "免费模型服务",
+    "quotas": [],
+    "services": [
+      "XingChenAGI/XingChenASR-V3.2",
+      "XingChenAGI/XingChenGSR-V1.0",
+      "XingChenAGI/XingChenASR-V3.2-Ultra",
+      "XingChenAGI/XingChenASR-Diarize-V3.0"
+    ],
+    "claim_conditions": [
+      "使用硅基流动账户，免费模型调用需按平台要求完成实名认证。"
+    ],
+    "claim_steps": [
+      "在模型广场搜索适用模型，调用前核对当前计费标识。",
+      "官方公告显示这四款模型将于北京时间 2026-12-14 00:00 改为按时长计费。"
+    ],
+    "claim_url": "https://cloud.siliconflow.cn/models",
+    "published_at": "2026-12-07",
+    "claim_deadline": "2026-12-13",
+    "usage_validity": null,
+    "source_url": "https://api-docs.siliconflow.cn/docs/release-notes/overview",
+    "status": "expiring",
+    "id": "siliconflow-xingchen-asr-free",
+    "platform_id": "siliconflow",
+    "platform_name": "硅基流动",
+    "first_seen_at": "2026-12-08T01:03:50+08:00",
+    "updated_at": "2026-12-08T01:03:50+08:00",
+    "last_verified_at": "2026-12-08T12:27:40+08:00"
+  },
+  {
+    "title": "腾讯云端到端图片翻译免费调用",
+    "category": "其他 AI 资源",
+    "benefit_type": "免费调用",
+    "quotas": [
+      {
+        "amount": 10,
+        "unit": "次",
+        "terms": "对应版本的免费 API 调用次数。"
+      }
+    ],
+    "services": [
+      "端到端图片翻译"
+    ],
+    "claim_conditions": [
+      "需先开通腾讯云机器翻译服务，领取对应版本资源包。"
+    ],
+    "claim_steps": [
+      "在机器翻译控制台的资源包页面手动领取对应版本。",
+      "调用前核对剩余次数和后付费开关。"
+    ],
+    "claim_url": "https://console.cloud.tencent.com/tmt/resource_bundle",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": "领取后 3 个月 内有效。",
+    "source_url": "https://cloud.tencent.com/document/product/551/35017",
+    "status": "active",
+    "id": "tencent-tmt-image-translation",
+    "platform_id": "tencent-tmt",
+    "platform_name": "腾讯云机器翻译",
+    "first_seen_at": "2026-12-08T01:04:00+08:00",
+    "updated_at": "2026-12-08T01:04:00+08:00",
+    "last_verified_at": "2026-12-08T12:27:50+08:00"
+  },
+  {
+    "title": "腾讯云端到端图片翻译 Lite 版免费调用",
+    "category": "其他 AI 资源",
+    "benefit_type": "免费调用",
+    "quotas": [
+      {
+        "amount": 10,
+        "unit": "次",
+        "terms": "对应版本的免费 API 调用次数。"
+      }
+    ],
+    "services": [
+      "端到端图片翻译 Lite 版"
+    ],
+    "claim_conditions": [
+      "需先开通腾讯云机器翻译服务，领取对应版本资源包。"
+    ],
+    "claim_steps": [
+      "在机器翻译控制台的资源包页面手动领取对应版本。",
+      "调用前核对剩余次数和后付费开关。"
+    ],
+    "claim_url": "https://console.cloud.tencent.com/tmt/resource_bundle",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": "领取后 1 年 内有效。",
+    "source_url": "https://cloud.tencent.com/document/product/551/35017",
+    "status": "active",
+    "id": "tencent-tmt-image-translation-lite",
+    "platform_id": "tencent-tmt",
+    "platform_name": "腾讯云机器翻译",
+    "first_seen_at": "2026-12-08T01:04:00+08:00",
+    "updated_at": "2026-12-08T01:04:00+08:00",
+    "last_verified_at": "2026-12-08T12:27:50+08:00"
+  },
+  {
+    "title": "腾讯云语音识别月度免费资源包",
+    "category": "大模型与 API",
+    "benefit_type": "免费推理额度",
+    "quotas": [
+      {
+        "amount": 10,
+        "unit": "小时",
+        "terms": "录音文件识别，每月按成功识别的音频时长计算。"
+      },
+      {
+        "amount": 5000,
+        "unit": "次",
+        "terms": "一句话识别，每月按成功识别次数计算。"
+      },
+      {
+        "amount": 5,
+        "unit": "小时",
+        "terms": "实时语音识别，每月按成功识别的音频时长计算。"
+      },
+      {
+        "amount": 5,
+        "unit": "小时",
+        "terms": "录音文件识别极速版，每月按成功识别的音频时长计算。"
+      },
+      {
+        "amount": 5,
+        "unit": "小时",
+        "terms": "语音流异步识别，每月按成功识别的音频时长计算。"
+      }
+    ],
+    "services": [
+      "录音文件识别、实时语音识别、一句话识别、录音文件识别极速版、语音流异步识别（国内普通版）。"
+    ],
+    "claim_conditions": [
+      "腾讯云账号需开通语音识别产品服务。"
+    ],
+    "claim_steps": [
+      "首次开通对应服务当天发放，之后每月 1 日自动发放，在语音识别控制台查看。",
+      "调用前核对适用服务、剩余用量和后付费开关。"
+    ],
+    "claim_url": "https://console.cloud.tencent.com/asr/resourcebundle",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": "发放当月有效。",
+    "source_url": "https://cloud.tencent.com/document/product/1093/35686",
+    "status": "active",
+    "id": "tencent-asr-monthly-asr",
+    "platform_id": "tencent-asr",
+    "platform_name": "腾讯云语音识别",
+    "first_seen_at": "2026-12-08T01:04:01+08:00",
+    "updated_at": "2026-12-08T12:23:30+08:00",
+    "last_verified_at": "2026-12-08T12:27:51+08:00"
+  },
+  {
+    "title": "腾讯云通用语音合成免费资源包",
+    "category": "大模型与 API",
+    "benefit_type": "免费调用",
+    "quotas": [
+      {
+        "amount": 8000000,
+        "unit": "字符",
+        "terms": "精品音色专用。"
+      },
+      {
+        "amount": 100000,
+        "unit": "字符",
+        "terms": "大模型音色专用。"
+      },
+      {
+        "amount": 20000,
+        "unit": "字符",
+        "terms": "超自然大模型音色专用。"
+      }
+    ],
+    "services": [
+      "通用语音合成接口，长文本语音合成接口暂不适用。"
+    ],
+    "claim_conditions": [
+      "需开通腾讯云通用语音合成服务，每个账号仅可领一次。"
+    ],
+    "claim_steps": [
+      "在语音合成控制台领取免费资源包。",
+      "按音色选择对应接口并核对套餐剩余额度。"
+    ],
+    "claim_url": "https://console.cloud.tencent.com/tts/resourcebundle",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": "领取成功后 3 个月内有效。",
+    "source_url": "https://cloud.tencent.com/document/faq/1073/34090",
+    "status": "active",
+    "id": "tencent-tts-free-voice-bundle",
+    "platform_id": "tencent-tts",
+    "platform_name": "腾讯云语音合成",
+    "first_seen_at": "2026-12-08T12:23:30+08:00",
+    "updated_at": "2026-12-08T12:23:30+08:00",
+    "last_verified_at": "2026-12-08T12:27:51+08:00"
+  },
+  {
+    "title": "讯飞星火 X2.6 免费推理额度",
+    "category": "大模型与 API",
+    "benefit_type": "免费推理额度",
+    "quotas": [
+      {
+        "amount": 10.0,
+        "unit": "亿 Token",
+        "terms": "供讯飞星火 X2.6 使用。"
+      }
+    ],
+    "services": [
+      "Spark-X2.6 推理服务"
+    ],
+    "claim_conditions": [
+      "需注册并登录讯飞开放平台账号。"
+    ],
+    "claim_steps": [
+      "从活动页的注册福利区前往讯飞星辰 MaaS 控制台。",
+      "根据控制台提示领取星火 X2.6 额度，使用前核对可用余额和期限。"
+    ],
+    "claim_url": "https://maas.xfyun.cn/overview",
+    "published_at": null,
+    "claim_deadline": null,
+    "usage_validity": null,
+    "source_url": "https://static.xfyun.cn/activities/promotion",
+    "status": "active",
+    "id": "xfyun-spark-x26-registration-tokens",
+    "platform_id": "xfyun-spark",
+    "platform_name": "讯飞星辰 MaaS",
+    "first_seen_at": "2026-12-08T13:11:54+08:00",
+    "updated_at": "2026-12-08T13:11:54+08:00",
+    "last_verified_at": "2026-12-08T13:14:40+08:00"
+  }
+]

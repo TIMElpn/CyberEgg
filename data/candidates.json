@@ -1,0 +1,53 @@
+[
+  {
+    "id": "qoder-cn-4000eea29f202e4a",
+    "source_id": "qoder-cn-watch-4000eea29f202e4a",
+    "platform_id": "qoder-cn",
+    "source_url": "https://docs.qoder.cn/events/qbot.md",
+    "title": "Qoder Bot 限时免费体验",
+    "status": "excluded",
+    "first_seen_at": "2026-12-08T00:30:27+08:00",
+    "reason": "官方活动只列出个人或企业订阅用户，未确认无需先付费的参与资格。",
+    "content_sha256": "057b1a18c5a0d5d6b49775272413c862dedf4cbe361e33596ca028da8b179a6f"
+  },
+  {
+    "id": "qoder-cn-4be44a5a50bc2eb6",
+    "source_id": "qoder-cn-event-index",
+    "platform_id": "qoder-cn",
+    "source_url": "https://docs.qoder.cn/events/december-first-purchase.md",
+    "title": "【限时特价】：专业版月付首购 29.9 元，高级版首购 Credits 翻倍",
+    "status": "excluded",
+    "first_seen_at": "2026-12-08T00:30:27+08:00",
+    "reason": "标题显示该活动与先付费有关，排除。"
+  },
+  {
+    "id": "qoder-cn-44acba5eedc3b00b",
+    "source_id": "qoder-cn-event-index",
+    "platform_id": "qoder-cn",
+    "source_url": "https://docs.qoder.cn/events/task-rewards.md",
+    "title": "新人福利：完成任务领咖啡/奶茶免单卡和猫超卡、抽 iPhone",
+    "status": "pending_verification",
+    "first_seen_at": "2026-12-08T00:30:27+08:00",
+    "reason": "官方目录匹配福利关键词，领取资格和当前活动规则待核验。"
+  },
+  {
+    "id": "qoder-cn-6baa9a50cdb8b33e",
+    "source_id": "qoder-cn-event-index",
+    "platform_id": "qoder-cn",
+    "source_url": "https://docs.qoder.cn/events/renewal-offer.md",
+    "title": "续费活动再升级，最高加赠 3000 Qwen Credits",
+    "status": "excluded",
+    "first_seen_at": "2026-12-08T00:30:27+08:00",
+    "reason": "标题显示该活动与先付费有关，排除。"
+  },
+  {
+    "id": "zhipu-33b343a357909433",
+    "source_id": "zhipu-docs-index",
+    "platform_id": "zhipu",
+    "source_url": "https://docs.bigmodel.cn/cn/coding-plan/credit-campaign-rules.md",
+    "title": "“拼好模”活动规则",
+    "status": "excluded",
+    "first_seen_at": "2026-12-08T01:04:11+08:00",
+    "reason": "官方规则要求受邀好友首次付费，当前收录范围排除。"
+  }
+]

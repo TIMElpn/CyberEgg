@@ -1,0 +1,248 @@
+---
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  CalendarDays,
+  ChevronRight,
+  Clock3,
+  Box,
+  Layers,
+  ShieldCheck,
+  Link,
+  Sparkles,
+  BookOpen,
+  TriangleAlert,
+} from "@lucide/astro";
+import Page from "../../layouts/Page.astro";
+import PlatformLogo from "../../components/PlatformLogo.astro";
+import Status from "../../components/Status.astro";
+import ClaimLink from "../../components/ClaimLink.astro";
+import FavoriteControls from "../../components/FavoriteControls.astro";
+import { benefits, day, detailPath, quotaText, type Benefit } from "../../lib/benefits";
+import { deadlineTime } from "../../lib/directory";
+export function getStaticPaths() {
+  return benefits.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { item } = Astro.props as { item: Benefit };
+const related = benefits
+  .filter(
+    (b) => b.id !== item.id && b.category === item.category && ["active", "expiring"].includes(b.status),
+  )
+  .slice(0, 3);
+const warnings = (item.claim_steps ?? []).filter((s) => s.includes("避免超额计费"));
+const steps = (item.claim_steps ?? []).filter((s) => !warnings.includes(s));
+const services = item.services?.join("、");
+const description = [item.title, "适用范围 " + (services || "以官方规则为准"),
+  "查看领取条件、有效期及官方来源。"].join("。");
+const [validityLead, ...validityNotes] = (item.usage_validity || "官方未注明").split("，");
+const [firstCondition, ...otherConditions] = (item.claim_conditions?.join("；") ?? "领取条件未公布").split(
+  "；",
+);
+const knownDeadline = item.claim_deadline && Number.isFinite(deadlineTime(item.claim_deadline));
+const times = [
+  [
+    "领取截止",
+    knownDeadline && item.claim_deadline
+      ? item.claim_deadline.length > 10
+        ? new Date(item.claim_deadline).toLocaleString("zh-CN", {
+            timeZone: "Asia/Shanghai",
+            hour12: false,
+          }) + "（北京时间）"
+        : item.claim_deadline
+      : "官方未注明",
+  ],
+  ["最近核验", day(item.last_verified_at)],
+  ["内容更新", day(item.updated_at)],
+];
+---
+
+<Page title={item.title} description={description} indexable={item.status === "active" || item.status === "expiring"}>
+  <main class="shell detail-page" id="main-content" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="面包屑">
+      <a href="/">福利大全</a>
+      <ChevronRight size={15} />
+      <span>{item.title}</span>
+    </nav>
+    <div class="detail-grid">
+      <article class="panel detail-body">
+        <header class="detail-intro">
+          <PlatformLogo id={item.platform_id} name={item.platform_name} />
+          <div>
+            <p class="kicker">
+              {item.platform_name} <b>·</b> {item.category}
+            </p>
+            <h1>{item.title}</h1>
+            {services && <p class="intro-copy">适用于{services}。</p>}
+            <div class="tags">
+              <Status value={item.status} />
+              <span class="tag">{item.benefit_type}</span>
+            </div>
+          </div>
+        </header>
+        {(item.status === "ended" || item.status === "pending_verification") && (
+          <p class="benefit-message">{item.status === "ended" ? "此活动已结束。" : "这项福利正在核验。"}</p>
+        )}
+        <FavoriteControls id={item.id} />
+        <section class="detail-section">
+          <h2>福利详情</h2>
+          <dl class="facts">
+            <div>
+              <dt>
+                <Layers />
+                免费额度
+              </dt>
+              <dd>
+                {item.quotas?.length
+                  ? item.quotas.map((q) => <strong>{quotaText(q)}</strong>)
+                  : "官方未提供量化额度"}
+              </dd>
+            </div>
+            <div>
+              <dt>
+                <CalendarDays />
+                使用期限
+              </dt>
+              <dd>
+                <span class="fact-lead">{validityLead}</span>
+                {validityNotes.join("，")}
+              </dd>
+            </div>
+            <div>
+              <dt>
+                <ShieldCheck />
+                领取条件
+              </dt>
+              <dd>
+                <span class="fact-lead">{firstCondition || "无领取门槛"}</span>
+                {otherConditions.join("；")}
+              </dd>
+            </div>
+            <div>
+              <dt>
+                <Box />
+                适用模型或服务
+              </dt>
+              <dd>{services || "适用模型或服务未公布"}</dd>
+            </div>
+          </dl>
+        </section>
+        <div class="mobile-claim">
+          <ClaimLink item={item} />
+        </div>
+        <section class="detail-section">
+          <h2>领取步骤</h2>
+          {!steps.length && <p class="empty">领取步骤未公布。</p>}
+          <ol class="steps">
+            {steps.map((s, i) => (
+              <li>
+                <span>{i + 1}</span>
+                <p>{s}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <div class="detail-notes">
+          <section>
+            <h3>
+              <BookOpen />
+              使用说明
+            </h3>
+            {item.quotas?.length ? (
+              item.quotas.map((q) => <p>{q.terms}</p>)
+            ) : (
+              <p>请查看官方规则中的适用范围。</p>
+            )}
+          </section>
+          <section>
+            <h3>
+              <TriangleAlert />
+              注意事项
+            </h3>
+            {(warnings.length ? warnings : ["领取前请核对官方规则与适用条件。"]).map((w) => (
+              <p>{w}</p>
+            ))}
+          </section>
+        </div>
+      </article>
+      <aside class="support detail-side">
+        <div class="panel desktop-claim">
+          <ClaimLink item={item} />
+        </div>
+        <section class="panel">
+          <div class="section-heading">
+            <h2>
+              <Clock3 />
+              状态与时间
+            </h2>
+          </div>
+          <dl class="metadata">
+            <div>
+              <dt>活动状态</dt>
+              <dd>
+                <Status value={item.status} />
+              </dd>
+            </div>
+            {times.map(([key, value]) => (
+              <div>
+                <dt>{key}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <section class="panel">
+          <div class="section-heading">
+            <h2>
+              <Link />
+              相关信息
+            </h2>
+          </div>
+          <dl class="metadata">
+            <div>
+              <dt>官方来源</dt>
+              <dd>
+                {/^https?:\/\//i.test(item.source_url) ? (
+                  <a href={item.source_url} target="_blank" rel="noopener noreferrer">
+                    查看官方规则 <ArrowUpRight size={14} />
+                  </a>
+                ) : (
+                  "官方来源未公布"
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>所属平台</dt>
+              <dd>{item.platform_name}</dd>
+            </div>
+          </dl>
+        </section>
+        <section class="panel">
+          <div class="section-heading">
+            <h2>
+              <Sparkles />
+              相关福利
+            </h2>
+          </div>
+          {related.length ? (
+            related.map((b) => (
+              <a class="related" href={detailPath(b)}>
+                {b.title}
+                <ChevronRight size={14} />
+              </a>
+            ))
+          ) : (
+            <p class="empty">暂无同类福利</p>
+          )}
+        </section>
+        <a class="back" href="/">
+          <ArrowLeft size={15} />
+          返回福利大全
+        </a>
+        <a class="back" href={`/contact/?benefit=${encodeURIComponent(detailPath(item))}#feedback`}>反馈这条福利</a>
+      </aside>
+    </div>
+  </main>
+</Page>
+<script>
+  import "../../scripts/favorites";
+</script>

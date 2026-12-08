@@ -1,0 +1,52 @@
+---
+import Page from "../layouts/Page.astro";
+const email = process.env.CYBEREGG_CONTACT_EMAIL?.trim();
+const channels = [
+  { id: "feedback", title: "信息纠错", label: "复制纠错草稿", subject: "CyberEgg 信息纠错",
+    fields: "福利页面或名称：\n官方依据链接：\n需要更正的内容：\n" },
+  { id: "partnership", title: "商务合作", label: "复制合作草稿", subject: "CyberEgg 商务合作",
+    fields: "机构或团队名称：\n合作主题：\n联系邮箱或其他公开联系方式：\n" },
+];
+---
+<Page title="联系 CyberEgg" description="整理 CyberEgg 福利纠错与商务合作信息。" indexable={false}>
+  <main class="shell contact-page" id="main-content" tabindex="-1">
+    <header class="hero">
+      <h1>联系 CyberEgg</h1>
+      <p class="lead">{email ? "可以整理草稿，或打开邮件后自行发送。" : "公开联系地址待确认。可以先整理并复制草稿。"}</p>
+    </header>
+    {channels.map(({ id, title, label, subject, fields }) => (
+      <section class="panel contact-panel" id={id}>
+        <h2>{title}</h2>
+        <label for={id + "-draft"}>可编辑的{title}草稿</label>
+        <textarea id={id + "-draft"} rows={id === "feedback" ? 6 : 4}>{fields}</textarea>
+        <div class="contact-actions">
+          <button type="button" class="soft-button" data-copy={id + "-draft"}>{label}</button>
+          {email && <a class="detail-link" href={`mailto:${email}?subject=${encodeURIComponent(subject)}`}>打开邮件</a>}
+          <p class="contact-status" role="status"></p>
+        </div>
+      </section>
+    ))}
+  </main>
+</Page>
+
+<script>
+  const benefit = new URLSearchParams(location.search).get("benefit");
+  const draft = document.querySelector<HTMLTextAreaElement>("#feedback-draft");
+  if (draft && benefit && /^\/benefits\/[a-z0-9-]+\/$/.test(benefit)) {
+    draft.value = draft.value.replace("福利页面或名称：", "福利页面或名称：" + new URL(benefit, location.origin).href);
+  }
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+    button.addEventListener("click", async () => {
+      const text = document.getElementById(button.dataset.copy!) as HTMLTextAreaElement;
+      const status = button.parentElement!.querySelector("[role=status]")!;
+      try {
+        await navigator.clipboard.writeText(text.value);
+        status.textContent = "草稿已复制";
+      } catch {
+        text.focus();
+        text.select();
+        status.textContent = "草稿已选中，可手动复制";
+      }
+    });
+  }
+</script>

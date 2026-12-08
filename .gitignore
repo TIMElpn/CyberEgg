@@ -1,0 +1,13 @@
+node_modules/
+.astro/
+dist/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+data/benefits.json.lock
+.collection-cache/
+reports/

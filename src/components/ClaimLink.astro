@@ -1,0 +1,12 @@
+---
+import { ExternalLink } from "@lucide/astro";
+import { preview, type Benefit } from "../lib/benefits";
+const { item } = Astro.props as { item: Benefit };
+---
+
+{["active", "expiring"].includes(item.status) && /^https?:\/\//i.test(item.claim_url) && !preview && (
+  <a class="claim-link" href={item.claim_url} target="_blank" rel="noopener noreferrer">
+    <ExternalLink size={19} />
+    前往官方领取
+  </a>
+)}

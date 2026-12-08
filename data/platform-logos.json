@@ -1,0 +1,15 @@
+{
+  "aliyun-bailian": "bailian.png",
+  "tencent-tokenhub": "tencent-tokenhub.png",
+  "tencent-asr": "tencent-tokenhub.png",
+  "tencent-tts": "tencent-tokenhub.png",
+  "tencent-tmt": "tencent-tokenhub.png",
+  "volc-ark": "volc-ark.png",
+  "zhipu": "zhipu.png",
+  "qoder-cn": "qoder-cn.png",
+  "trae-cn": "trae-cn.png",
+  "siliconflow": "siliconflow.svg",
+  "workbuddy": "workbuddy.svg",
+  "huaweicloud-codearts": "huaweicloud-codearts.svg",
+  "xfyun-spark": "xfyun-spark.png"
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CyberEgg 公共福利记录",
+  "description": "每项可独立领取的官方权益一条记录。集合按 id 唯一；个人收藏及领取标记另存本机。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "platform_id", "platform_name", "title", "category", "benefit_type",
+    "quotas", "services", "claim_conditions", "claim_steps", "source_url", "claim_url",
+    "published_at", "first_seen_at", "updated_at", "last_verified_at",
+    "claim_deadline", "usage_validity", "status"
+  ],
+  "properties": {
+    "id": { "$ref": "#/$defs/id", "description": "长期稳定，用于详情链接和本地收藏。" },
+    "platform_id": { "$ref": "#/$defs/id" },
+    "platform_name": { "$ref": "#/$defs/text" },
+    "title": { "$ref": "#/$defs/text" },
+    "category": { "enum": ["大模型与 API", "AI 编程", "办公 Agent", "AI 创作", "云与算力", "其他 AI 资源"] },
+    "benefit_type": { "$ref": "#/$defs/text", "description": "权益形式，如免费额度、功能试用或代金券。" },
+    "quotas": {
+      "type": "array",
+      "description": "按官方口径逐项记录，不跨单位换算。无量化额度的功能权益使用空数组。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["amount", "unit", "terms"],
+        "properties": {
+          "amount": { "type": ["number", "null"], "minimum": 0 },
+          "unit": { "$ref": "#/$defs/text" },
+          "terms": { "$ref": "#/$defs/text", "description": "保留按月、分模型、最高额度等限定；数值未公开时 amount 为 null。" }
+        }
+      }
+    },
+    "services": { "$ref": "#/$defs/list", "minItems": 1 },
+    "claim_conditions": { "$ref": "#/$defs/list", "description": "列出注册、实名等前置条件。仅在官方明确无门槛时使用空数组。" },
+    "claim_steps": { "$ref": "#/$defs/list", "minItems": 1 },
+    "source_url": { "$ref": "#/$defs/url", "description": "能够佐证本条权益的官方规则或公告。" },
+    "claim_url": { "$ref": "#/$defs/url", "description": "普通官方领取入口。" },
+    "promotion_url": { "$ref": "#/$defs/url", "description": "可选的官方推广链接，展示时单独标注。" },
+    "published_at": { "$ref": "#/$defs/officialTime" },
+    "first_seen_at": { "$ref": "#/$defs/instant", "description": "首次发现时间，后续重放保持原值。" },
+    "updated_at": { "$ref": "#/$defs/instant", "description": "上一次实质性福利信息变动时间，首次入库取 first_seen_at。" },
+    "last_verified_at": { "$ref": "#/$defs/instant", "description": "最近一次成功核验官方权益的时间。请求失败保留原值。" },
+    "claim_deadline": { "$ref": "#/$defs/officialTime", "description": "领取截止。仅公布最后可领日期时保留日期，按官方活动时区当日结束判断。未注明填 null。" },
+    "usage_validity": { "anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}], "description": "领取后使用期限，如激活后 30 天，未注明填 null。" },
+    "status": {
+      "enum": ["active", "expiring", "pending_verification", "ended"],
+      "description": "依次为有效、即将到期、待核验、已结束。即将到期默认指可领取且距明确截止不超过 7 天。证据矛盾时转待核验。"
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "list": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "url": { "type": "string", "format": "uri", "pattern": "^https?://[^/\\s?#]+" },
+    "instant": { "type": "string", "format": "date-time" },
+    "officialTime": { "anyOf": [{"$ref": "#/$defs/instant"}, {"type": "string", "format": "date"}, {"type": "null"}] }
+  }
+}

@@ -1,0 +1,53 @@
+---
+import {
+  Search,
+  LayoutGrid,
+  CodeXml,
+  Terminal,
+  Bot,
+  Image,
+  Cloud,
+  Shapes,
+  ArrowDownWideNarrow,
+  X,
+} from "@lucide/astro";
+import { categories } from "../lib/benefits";
+import { sortOptions } from "../lib/directory";
+const icons = [LayoutGrid, CodeXml, Terminal, Bot, Image, Cloud, Shapes];
+---
+
+<section class="tools" aria-label="搜索与分类">
+  <div class="searchbox">
+    <Search size={22} />
+    <input type="search" placeholder="搜索平台、模型或福利" aria-label="搜索平台、模型或福利" />
+    <button class="clear-search" type="button" aria-label="清空搜索" data-clear hidden>
+      <X size={18} />
+    </button>
+  </div>
+  <div class="toolbar">
+    <div class="categories">
+      {["全部", ...categories].map((label, i) => {
+        const Icon = icons[i];
+        return (
+          <button
+            type="button"
+            data-category={i === 0 ? "" : label}
+            aria-pressed={i === 0}
+            class:list={["chip", { selected: i === 0 }]}
+          >
+            <Icon size={16} />
+            {label}
+          </button>
+        );
+      })}
+    </div>
+    <label class="chip sort">
+      <ArrowDownWideNarrow size={16} />
+      <select name="sort" aria-label="排序">
+        {Object.entries(sortOptions).map(([value, label]) => (
+          <option value={value}>{label}</option>
+        ))}
+      </select>
+    </label>
+  </div>
+</section>

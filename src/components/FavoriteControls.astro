@@ -1,0 +1,18 @@
+---
+import { Bookmark } from "@lucide/astro";
+const { id, savedOnly = false } = Astro.props as { id: string; savedOnly?: boolean };
+---
+
+<div class="favorite-controls" data-favorite={id} data-saved-only={savedOnly}>
+  <button type="button" class="soft-button" data-toggle>
+    <Bookmark size={15} />
+    <span>{savedOnly ? "取消收藏" : "收藏福利"}</span>
+  </button>
+  <label class="progress-control" hidden>
+    领取进度
+    <select data-progress>
+      <option value="pending">待领取</option>
+      <option value="claimed">已领取</option>
+    </select>
+  </label>
+</div>

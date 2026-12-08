@@ -1,0 +1,154 @@
+---
+import { ArrowUp, BadgeCheck, Sparkles, Zap, ChartNoAxesColumnIncreasing } from "@lucide/astro";
+import Page from "../layouts/Page.astro";
+import BrowseTools from "../components/BrowseTools.astro";
+import Filters from "../components/Filters.astro";
+import BenefitCard from "../components/BenefitCard.astro";
+import PlatformLogo from "../components/PlatformLogo.astro";
+import { benefits, day } from "../lib/benefits";
+import { filterBenefits, PAGE_SIZE, readQuery } from "../lib/directory";
+import { brandFor } from "../lib/platforms";
+const sortedBenefits = filterBenefits(benefits, readQuery(new URLSearchParams()));
+const today = day(new Date());
+const latest = benefits.map((b) => b.last_verified_at).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+const platformCounts = new Map<string, ReturnType<typeof brandFor> & { count: number }>();
+for (const item of benefits) {
+  const brand = brandFor(item);
+  const group = platformCounts.get(brand.id) ?? { ...brand, count: 0 };
+  group.count += 1;
+  platformCounts.set(brand.id, group);
+}
+const platforms = [...platformCounts.values()].sort((a, b) => b.count - a.count);
+const counts = [
+  ["新增福利", benefits.filter((b) => day(b.first_seen_at) === today).length],
+  ["内容更新", benefits.filter((b) => day(b.updated_at) === today && day(b.first_seen_at) !== today).length],
+  ["即将到期", benefits.filter((b) => b.status === "expiring").length],
+];
+---
+
+<Page title="AI 免费福利大全">
+  <main class="shell directory" id="main-content" tabindex="-1" data-directory={JSON.stringify(benefits)}>
+    <header class="hero">
+      {latest && (
+        <p class="verified">
+          <BadgeCheck size={15} />
+          最近核验 · {day(latest)}
+        </p>
+      )}
+      <h1>
+        AI 免费<span class="accent-word">福利</span>大全
+      </h1>
+      <p class="lead">发现国内 AI 平台的免费额度、编程权益与限时福利。</p>
+    </header>
+    <BrowseTools />
+    <div class="browse-grid">
+      <Filters items={benefits} />
+      <section class="results" aria-labelledby="results-title">
+        <div class="section-heading">
+          <h2 id="results-title" tabindex="-1">
+            <Sparkles class="spark" />
+            精选福利
+          </h2>
+          <span data-result-count role="status">
+            共 {benefits.length} 项
+          </span>
+        </div>
+        <div class="applied-filters" data-current-filters hidden>
+          <span>已选</span>
+          <div class="applied-chips" data-filter-chips></div>
+          <button type="button" data-clear-filters>清空筛选</button>
+        </div>
+        <div class="card-grid">
+          {sortedBenefits.map((item, index) => (
+            <BenefitCard item={item} hidden={index >= PAGE_SIZE} />
+          ))}
+        </div>
+        <nav class="pagination" aria-label="福利分页" data-pagination hidden>
+          <div class="page-controls">
+            <button type="button" class="soft-button" data-previous>上一页</button>
+            <div class="page-numbers" data-page-numbers></div>
+            <button type="button" class="soft-button" data-next>下一页</button>
+          </div>
+          <span data-page-status></span>
+        </nav>
+        {benefits.length ? (
+          <p class="empty" data-no-results hidden>
+            没有符合条件的福利。
+          </p>
+        ) : (
+          <p class="empty">暂无已核验的福利。</p>
+        )}
+      </section>
+      <aside class="support">
+        <section class="panel">
+          <div class="section-heading">
+            <h2>
+              <Zap />
+              今日更新
+            </h2>
+            <time class="summary-day" datetime={today}>
+              {today.slice(5)}
+            </time>
+          </div>
+          <ul
+            class="stats"
+            data-days={JSON.stringify(benefits.map((b) => [day(b.first_seen_at), day(b.updated_at)]))}
+          >
+            {counts.map(([label, count], i) => (
+              <li>
+                <span>
+                  <i class={"dot tone-" + i} />
+                  {label}
+                </span>
+                <strong>
+                  <b>{count}</b> <small>条</small>
+                </strong>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section id="platforms" class="panel">
+          <div class="section-heading">
+            <h2>
+              <ChartNoAxesColumnIncreasing />
+              重点平台
+            </h2>
+          </div>
+          <ul class="platforms">
+            {platforms.map((p) => (
+              <li>
+                <a href={`/?brand=${encodeURIComponent(p.id)}#results-title`} data-brand={p.id} data-brand-name={p.name}>
+                  <PlatformLogo id={p.logo} name="" />
+                  <span>{p.name}</span>
+                  <small>{p.count} 项</small>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {!platforms.length && <p class="empty">暂无收录平台。</p>}
+        </section>
+      </aside>
+    </div>
+    <button type="button" class="back-to-top" data-back-to-top aria-label="回到顶部" title="回到顶部" hidden>
+      <ArrowUp size={19} aria-hidden="true" />
+    </button>
+  </main>
+</Page>
+
+<script>
+  import "../scripts/directory";
+  import { day } from "../lib/dates";
+  const rows = document.querySelector<HTMLElement>(".stats");
+  const date = document.querySelector<HTMLTimeElement>(".summary-day");
+  if (rows && date && date.dateTime !== day(new Date())) {
+    const today = day(new Date());
+    const pairs: [string, string][] = JSON.parse(rows.dataset.days || "[]");
+    const totals = rows.querySelectorAll("strong b");
+    totals[0].textContent = String(pairs.filter(([first]) => first === today).length);
+    totals[1].textContent = String(
+      pairs.filter(([first, updated]) => updated === today && first !== today).length,
+    );
+    date.dateTime = today;
+    date.textContent = today.slice(5);
+  }
+</script>

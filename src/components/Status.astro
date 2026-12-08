@@ -1,0 +1,17 @@
+---
+import { CircleCheck, Clock3, CircleHelp, CircleMinus } from "@lucide/astro";
+import { states } from "../lib/benefits";
+const { value } = Astro.props as { value: string };
+const icons: Record<string, typeof CircleCheck> = {
+  active: CircleCheck,
+  expiring: Clock3,
+  pending_verification: CircleHelp,
+  ended: CircleMinus,
+};
+const Icon = icons[value] ?? CircleHelp;
+---
+
+<span class={"status " + value}>
+  <Icon size={13} />
+  {states[value] ?? "状态未公布"}
+</span>
