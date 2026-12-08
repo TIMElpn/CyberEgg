@@ -693,7 +693,7 @@
             "适用于符合免费试用资格且仍在试用期的账号。普通体验版用户无法领取。"
           ],
           "claim_steps": [
-            "在桌面端、移动端或 IDE 用量面板点击礼物图标，主动领取当前窗口奖励。",
+            "在客户端点击左下角头像，进入权益中心领取当前窗口奖励。",
             "每轮北京时间 10:00 开放，每个账号每轮限领一次，次日 10:00 前领取。"
           ],
           "claim_url": "https://qoder.cn/download",
@@ -702,7 +702,7 @@
           "usage_validity": "每次领取之日起 30 天。"
         },
         "capture_amount": "每次(\\d+)通用Credits",
-        "policy_sha256": "cadc4d8f952a12905e1366687cc297a9b729f38cdb30c27cbd985dd2f20bb38d"
+        "policy_sha256": "2389a6483abd5d3195d751559cacdab82b22b80e4c37650a2f9bfa9b4c1dda67"
       },
       {
         "benefit_key": "invite-friends",
